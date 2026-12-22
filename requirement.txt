@@ -42,3 +42,16 @@ kubectl get services
 >>Note: This opens the Nginx welcome page in your browser (http://192.168.x.x:3xxxx -> Welcome to nginx!).
 
 minikube service nginx-deployment
+
+>>Prerequisites (Run only if git, Docker, kubectl, or Minikube are not installed on Ubuntu)
+
+sudo apt update
+sudo apt install -y git docker.io curl
+sudo usermod -aG docker $USER && newgrp docker
+
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+rm kubectl
+
+curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
